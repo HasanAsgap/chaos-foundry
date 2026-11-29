@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAOS FOUNDRY — Physics Sandbox</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">🔥 CHAOS <span>FOUNDRY</span></div>
+  <div class="seg" role="group" aria-label="World">
+    <button data-world="foundry" class="active">Foundry</button>
+    <button data-world="skyworks">Skyworks</button>
+    <button data-world="floodgate">Floodgate</button>
+  </div>
+  <div class="seg" role="group" aria-label="Challenges">
+    <button data-challenge="tower">Tower</button>
+    <button data-challenge="bridge">Bridge</button>
+    <button data-challenge="target">Target</button>
+  </div>
+  <label class="grav">
+    <select id="gravity" aria-label="Gravity">
+      <option value="moon">Moon</option>
+      <option value="normal" selected>Normal</option>
+      <option value="heavy">Heavy</option>
+      <option value="zero">Zero-G</option>
+    </select>
+  </label>
+  <button id="btn-free" class="tbtn">Free</button>
+  <button id="btn-pause" class="tbtn">⏸ Pause</button>
+  <button id="btn-sound" class="tbtn">🔊</button>
+  <button id="btn-clear" class="tbtn">🗑</button>
+  <button id="btn-demo" class="tbtn">🎬 Demo</button>
+  <div class="readouts"><span id="score">SCORE 0</span><span id="parts">PARTS 0</span></div>
+</header>
+<div id="main">
+  <nav id="toolbar" aria-label="Build and spawn toolbar"></nav>
+  <div id="stage">
+    <canvas id="game" aria-label="Chaos Foundry physics sandbox: build structures, pour powder, detonate TNT"></canvas>
+    <div id="hint">Drag to build · Right-click erases · Wheel = brush · Space pause · R rotate · C clear · H hide this</div>
+    <div id="toast" role="status"></div>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

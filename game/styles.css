@@ -1,0 +1,54 @@
+/* CHAOS FOUNDRY — industrial dark theme. System fonts only, no network. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #14100d; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #f2ede6; }
+#topbar {
+  height: 50px; display: flex; align-items: center; gap: 7px; padding: 0 10px;
+  background: linear-gradient(#241a12, #1a130d); border-bottom: 2px solid #ff7a1a;
+}
+.brand { font-weight: 900; font-size: 17px; letter-spacing: 1px; white-space: nowrap; }
+.brand span { color: #ff7a1a; }
+.seg { display: flex; border: 1px solid #4a3a28; border-radius: 8px; overflow: hidden; }
+.seg button, .tbtn {
+  background: #2b2118; color: #e8dcc8; border: 0; padding: 6px 8px; font-size: 11.5px;
+  font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.seg button:hover, .tbtn:hover { background: #3d2c1c; }
+.seg button.active { background: #ff7a1a; color: #1a130d; }
+.seg button.done { box-shadow: inset 0 -3px 0 #2ee6a8; }
+.tbtn { border: 1px solid #4a3a28; border-radius: 8px; }
+.grav { font-size: 11px; color: #b9a68f; font-weight: 700; white-space: nowrap; }
+.grav select { background: #2b2118; color: #e8dcc8; border: 1px solid #4a3a28; border-radius: 6px; padding: 5px; font-weight: 700; }
+.readouts { margin-left: auto; display: flex; gap: 14px; font-weight: 800; font-size: 13px; white-space: nowrap; }
+.readouts #score { color: #ffd166; }
+.readouts #parts { color: #7fd4ff; }
+#main { display: flex; height: calc(100% - 50px); }
+#toolbar {
+  width: 148px; flex: none; padding: 5px; display: flex; flex-direction: column; gap: 3px;
+  background: #1d1712; border-right: 1px solid #3a2c1e; overflow-y: auto;
+}
+#toolbar button {
+  display: flex; align-items: center; gap: 7px; width: 100%; text-align: left;
+  background: #2b2118; color: #f2ede6; border: 1px solid #4a3a28; border-radius: 6px;
+  padding: 4px 7px; cursor: pointer; font-size: 11px; font-weight: 700; flex: none;
+}
+#toolbar button:hover { background: #3d2c1c; }
+#toolbar button.active { border-color: #ff7a1a; background: #4a2c14; box-shadow: 0 0 0 1px #ff7a1a; }
+#toolbar .chip { width: 16px; height: 16px; border-radius: 4px; flex: none; border: 1px solid rgba(0,0,0,.5); display: inline-flex; align-items: center; justify-content: center; font-size: 10px; }
+#toolbar .tname { flex: 1; }
+#toolbar .tkey { color: #8d7d66; font-size: 10px; border: 1px solid #4a3a28; border-radius: 4px; padding: 1px 4px; }
+#stage { position: relative; flex: 1; min-width: 0; background: #1a1210; }
+#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+#hint {
+  position: absolute; left: 10px; bottom: 10px; background: rgba(12,10,8,.78); color: #e8dcc8;
+  font-size: 11.5px; padding: 6px 10px; border-radius: 8px; pointer-events: none; border: 1px solid #4a3a28;
+}
+#hint.hidden { display: none; }
+#toast {
+  position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%);
+  background: rgba(12,10,8,.88); color: #ffd166; font-weight: 800; font-size: 14px;
+  padding: 8px 16px; border-radius: 10px; border: 1px solid #ff7a1a;
+  opacity: 0; transition: opacity .25s; pointer-events: none; white-space: nowrap;
+}
+#toast.show { opacity: 1; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
